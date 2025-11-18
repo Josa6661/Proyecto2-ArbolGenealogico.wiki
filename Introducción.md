@@ -56,13 +56,13 @@ El control de versiones del proyecto se gestionó mediante Git, utilizando GitHu
 Este proyecto fue desarrollado de manera colaborativa por un equipo de tres estudiantes de Ingeniería en Computadores:
 
 - [Camila]
-- [Josafat]
+- Josafat Solano Quirós
 - Ricky Wu Yan
 
 **Curso:** CE1103 - Algoritmos y Estructuras de Datos I  
 **Período Académico:** II Semestre 2025  
 **Institución:** Escuela de Ingeniería en Computadores, Tecnológico de Costa Rica  
-**Profesor:** Leonardo Andres Araya Martinez
+**Profesor:** Leonardo Andrés Araya Martínez
 
 
 
