@@ -53,6 +53,15 @@ Para garantizar la calidad y correctitud del código implementado, se desarroll�
 
 El control de versiones del proyecto se gestionó mediante Git, utilizando GitHub como plataforma de alojamiento del repositorio. Esto facilitó la colaboración entre los miembros del equipo, permitiendo el trabajo paralelo en diferentes componentes del sistema y la integración controlada mediante revisiones de código.
 
+## Equipo de Desarrollo
+
+Este proyecto fue desarrollado de manera colaborativa por un equipo de tres estudiantes de Ingeniería en Computadores:
+
+- [Camila]
+- [Josafat]
+- [Ricky Wu Yan]
+
+
 
 
 
