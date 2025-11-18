@@ -21,5 +21,24 @@ La **capa de lógica de negocio** contiene los componentes centrales que impleme
 La **capa de estructuras de datos** proporciona las implementaciones de bajo nivel de las estructuras fundamentales utilizadas en todo el sistema. Las implementaciones completamente manuales de listas enlazadas, pilas y colas demuestran una comprensión profunda de estos conceptos fundamentales, prescindiendo deliberadamente de las colecciones proporcionadas por el framework.
 
 Finalmente, la **capa de helpers y utilidades** agrupa funcionalidades transversales que son utilizadas por múltiples componentes del sistema. El ValidacionHelper centraliza toda la lógica de validación de datos, garantizando la consistencia en las reglas de validación aplicadas en diferentes puntos del sistema.
-### Diagrama
-![Diagrama de clases](https://github.com/user-attachments/assets/85719e76-1476-49be-8ff2-7ffd92807926)
+### Diagrama de Arquitectura
+![Diagrama de Arquitectura](https://github.com/user-attachments/assets/85719e76-1476-49be-8ff2-7ffd92807926)]
+
+## Diagrama de Clases
+
+El diagrama de clases proporciona una vista detallada de la estructura interna del sistema, mostrando todas las clases principales, sus atributos, métodos públicos y las relaciones que existen entre ellas. Este diagrama refleja las decisiones de diseño orientado a objetos tomadas durante el desarrollo, incluyendo la aplicación de principios como encapsulamiento, herencia y composición.
+
+Las clases se organizan en grupos lógicos que reflejan su propósito dentro del sistema. Las **estructuras de datos genéricas** (ListaEnlazada<T>, Cola<T> y Pila<T>) son implementaciones parametrizadas que pueden trabajar con cualquier tipo de dato, demostrando el uso de genéricos en C#. Estas estructuras fueron diseñadas para ser eficientes y proporcionar interfaces intuitivas que ocultan la complejidad de la gestión de nodos internos.
+
+La clase **NodoFamiliar** representa la entidad central del dominio, encapsulando toda la información relevante de un miembro familiar. Esta clase no solo almacena datos básicos como nombre y cédula, sino que también mantiene referencias a otros nodos que representan relaciones familiares: padre, cónyuge e hijos. La decisión de mantener una referencia bidireccional entre padres e hijos facilita la navegación en ambas direcciones del árbol.
+
+El **ArbolGenealogico** implementa operaciones de alto nivel sobre el árbol, proporcionando métodos para búsqueda, inserción, eliminación y recorrido. La clase mantiene una referencia a la raíz del árbol y garantiza la integridad estructural mediante validaciones en cada operación. Métodos especializados como AgregarPadreARaiz permiten la inserción de ancestros sin perder la estructura existente.
+
+El **GrafoGeografico** representa la perspectiva espacial de la familia, manteniendo una colección de nodos que contienen información geográfica. Esta clase implementa algoritmos de cálculo de distancias basados en la fórmula de Haversine y proporciona métodos para obtener estadísticas agregadas. Los métodos de recorrido BFS y DFS demuestran la aplicación práctica de algoritmos clásicos de teoría de grafos.
+
+La clase **SistemaFamiliar** actúa como fachada, proporcionando una interfaz unificada para operaciones que afectan tanto al árbol como al grafo. Esta clase garantiza que ambas estructuras permanezcan sincronizadas, actualizando el grafo automáticamente cuando se realizan cambios en el árbol genealógico.
+
+Las clases de **servicios y vistas** (MapaService, ArbolView) encapsulan la lógica de presentación compleja, separándola de la lógica de negocio. Esta separación facilita el testing unitario y permite modificar la presentación visual sin afectar la lógica subyacente.
+
+### Diagrama de Clase
+<img width="2376" height="2806" alt="Diagrama de clases del sistema" src="https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429" />
