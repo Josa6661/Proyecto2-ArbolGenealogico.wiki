@@ -1,7 +1,9 @@
 Welcome to the Proyecto2-ArbolGenealogico wiki!
 
 
-1 Introducción: 
+# Proyecto 2 - Árbol Genealógico y Grafo Geográfico
+
+## Introducción
 El presente proyecto constituye el segundo proyecto del curso CE1103 "Algoritmos y Estructuras de Datos I", impartido durante el segundo semestre del año 2025 en el Instituto Tecnológico de Costa Rica. Este proyecto representa un desafío que busca evaluar la capacidad del estudiante para diseñar, implementar y programar una aplicación completa que modele relaciones familiares mediante estructuras de datos vistas en clase.
 
 El núcleo del proyecto consiste en la creación de un sistema dual que permita, por un lado, la construcción y visualización de un árbol genealógico familiar completo y, por otro lado, la representación geográfica de las residencias de cada miembro familiar mediante un grafo ponderado. Esta dualidad estructural tiene como propósito fundamental poner a prueba la comprensión profunda del estudiante respecto a dos de los conceptos más importantes en el estudio de las estructuras de datos: los árboles y los grafos.
