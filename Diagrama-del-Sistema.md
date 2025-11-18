@@ -43,3 +43,14 @@ Las clases de **servicios y vistas** (MapaService, ArbolView) encapsulan la lóg
 
 ### Diagrama de Clase
 [<img src="https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429" width="1000" alt="Diagrama de Arquitectura">](https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429)
+
+## Interpretación y Análisis de los Diagramas
+
+Los diagramas presentados revelan una arquitectura que equilibra la separación de responsabilidades con la eficiencia en las operaciones. La decisión de implementar manualmente las estructuras de datos fundamentales no solo cumple con los requisitos académicos del proyecto, sino que también proporciona un control fino sobre el comportamiento y el rendimiento de estas estructuras.
+
+La dualidad entre el árbol genealógico y el grafo geográfico se gestiona de manera elegante mediante la clase SistemaFamiliar, que actúa como punto de coordinación. Esta decisión arquitectónica previene la duplicación de lógica y garantiza que las modificaciones en una estructura se reflejen apropiadamente en la otra.
+
+La separación entre la lógica de visualización (ArbolView, MapaService) y la lógica de negocio (ArbolGenealogico, GrafoGeografico) facilita enormemente el testing unitario, ya que permite probar la lógica de negocio de manera independiente de su presentación visual. Esta separación también facilitaría futuras extensiones del sistema, como la implementación de interfaces alternativas o la exportación de datos a diferentes formatos.
+
+El uso extensivo de validaciones centralizadas en ValidacionHelper demuestra una consideración seria por la integridad de los datos y la experiencia del usuario, previniendo estados inconsistentes en el sistema y proporcionando retroalimentación clara cuando se detectan errores en la entrada de datos.
+
