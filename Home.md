@@ -1,7 +1,7 @@
 Welcome to the Proyecto2-ArbolGenealogico wiki!
 
 
-1 Introducción: 
+1. Introducción: 
 El presente proyecto constituye el segundo proyecto del curso CE1103 "Algoritmos y Estructuras de Datos I", impartido durante el segundo semestre del año 2025 en el Instituto Tecnológico de Costa Rica. Este proyecto representa un desafío que busca evaluar la capacidad del estudiante para diseñar, implementar y programar una aplicación completa que modele relaciones familiares mediante estructuras de datos vistas en clase.
 
 El núcleo del proyecto consiste en la creación de un sistema dual que permita, por un lado, la construcción y visualización de un árbol genealógico familiar completo y, por otro lado, la representación geográfica de las residencias de cada miembro familiar mediante un grafo ponderado. Esta dualidad estructural tiene como propósito fundamental poner a prueba la comprensión profunda del estudiante respecto a dos de los conceptos más importantes en el estudio de las estructuras de datos: los árboles y los grafos.
@@ -13,7 +13,7 @@ Este proyecto se enmarca dentro del eje curricular de algoritmos y estructuras d
 
 La elección del dominio familiar para este proyecto no es arbitraria. Las relaciones familiares constituyen un modelo intuitivo y universalmente comprensible que facilita la validación de la correctitud del sistema. Además, la incorporación del componente geográfico añade una dimensión práctica que conecta los conceptos abstractos de la teoría de grafos con situaciones tangibles del mundo real.
 
-1.2 Objetivos del proyecto
+1.2. Objetivos del proyecto
 
 Objetivo general:
 El objetivo principal de este proyecto consiste en implementar de manera funcional las estructuras de datos de árbol y grafo mediante el desarrollo de una aplicación integral en lenguaje C#. Esta aplicación debe ser capaz de gestionar eficientemente un árbol genealógico familiar, integrando simultáneamente un sistema de análisis geográfico basado en grafos que permita visualizar y cuantificar las distancias entre los miembros de la familia.
@@ -29,7 +29,7 @@ El tercer objetivo específico se centra en la visualización y análisis de la 
 
 El cuarto objetivo específico se enfoca en garantizar la comprensión y la capacidad de explicación autónoma del proyecto por parte de cada integrante del equipo de trabajo. Esto implica que cada estudiante debe ser capaz de articular de manera clara y fundamentada no solo los componentes que desarrolló directamente, sino también la arquitectura general del sistema, las decisiones de diseño tomadas conjuntamente y las interconexiones entre los diferentes módulos. El objetivo del proyecto no radica en la distribución de tareas, sino que apuntan hacia una apropiación genuina del conocimiento construido colectivamente, donde cada miembro pueda defender técnicamente las soluciones implementadas y demostrar autoría intelectual sobre el proyecto completo, independientemente de haber trabajado en equipo.
 
-1.3 Descripción General de la Solución:
+1.3. Descripción General de la Solución:
 La solución implementada se materializa en una aplicación de escritorio desarrollada íntegramente en C# utilizando el framework Windows Presentation Foundation (WPF) para la interfaz gráfica de usuario. La arquitectura del sistema se fundamenta en una clara separación de responsabilidades, organizando el código en capas bien definidas que facilitan tanto su comprensión como su mantenimiento y extensión futura.
 
 La capa de estructuras de datos constituye el fundamento del sistema, albergando implementaciones completamente manuales de las estructuras fundamentales requeridas. Se desarrollaron desde cero listas enlazadas genéricas, pilas y colas, prescindiendo deliberadamente de las colecciones proporcionadas por el framework .NET. Esta decisión pedagógica obedece al propósito de demostrar una comprensión profunda de los mecanismos internos de estas estructuras, sus características de rendimiento y sus casos de uso óptimos.
@@ -40,7 +40,7 @@ El grafo geográfico se implementó como un grafo completo ponderado donde cada 
 
 La interfaz gráfica se diseñó priorizando la usabilidad y la intuición, organizando la información en pestañas que separan lógicamente las diferentes funcionalidades del sistema. La pestaña principal permite la entrada y modificación de datos familiares mediante formularios validados. Una segunda pestaña presenta la visualización del árbol genealógico de manera dinámica, calculando automáticamente las posiciones de cada nodo para evitar superposiciones y mantener la claridad visual incluso con árboles extensos. La tercera pestaña integra un mapa interactivo real utilizando datos de OpenStreetMap, sobre el cual se superponen los marcadores de cada miembro familiar, permitiendo interacciones como la visualización de distancias mediante líneas conectoras y etiquetas informativas. Finalmente, una cuarta pestaña dedicada a estadísticas presenta análisis cuantitativos de la distribución geográfica familiar.
 
-1.4 Tecnologías y Herramientas Utilizadas:
+1.4. Tecnologías y Herramientas Utilizadas:
 El desarrollo del proyecto se realizó íntegramente sobre la plataforma .NET en su versión 8.0, utilizando C# como lenguaje de programación principal. Esta elección tecnológica se fundamenta en la robustez del ecosistema .NET, su excelente soporte para aplicaciones de escritorio y su rica infraestructura para el desarrollo orientado a objetos.
 
 Para la construcción de la interfaz gráfica se empleó Windows Presentation Foundation (WPF), un framework que permite la creación de interfaces de usuario mediante un modelo declarativo basado en XAML. WPF proporciona capacidades avanzadas de renderizado gráfico, animación y enlace de datos que resultaron fundamentales para implementar visualizaciones dinámicas del árbol genealógico y los marcadores geográficos.
