@@ -42,5 +42,4 @@ La clase **SistemaFamiliar** actúa como fachada, proporcionando una interfaz un
 Las clases de **servicios y vistas** (MapaService, ArbolView) encapsulan la lógica de presentación compleja, separándola de la lógica de negocio. Esta separación facilita el testing unitario y permite modificar la presentación visual sin afectar la lógica subyacente.
 
 ### Diagrama de Clase
-![Diagrama de clases](https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429)
-[<img src="URL_DE_TU_IMAGEN" width="1000" alt="Diagrama de clase">](https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429)
+[<img src="[URL_DEL_DIAGRAMA_DE_CLASES](https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429)" width="1000" alt="Diagrama de Clases">](https://github.com/user-attachments/assets/8c4a48d5-0190-4452-904f-59dc838a1429)
