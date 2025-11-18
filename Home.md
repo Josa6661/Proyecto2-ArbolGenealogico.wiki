@@ -59,12 +59,12 @@ Este proyecto fue desarrollado de manera colaborativa por un equipo de tres estu
 
 - [Camila]
 - [Josafat]
-- [Ricky Wu Yan]
+- Ricky Wu Yan
 
 **Curso:** CE1103 - Algoritmos y Estructuras de Datos I  
 **Período Académico:** II Semestre 2025  
 **Institución:** Escuela de Ingeniería en Computadores, Tecnológico de Costa Rica  
-**Profesor:** [Leonardo Andres Araya Martinez]
+**Profesor:** [Leonardo Andres Araya Martinez
 
 
 
