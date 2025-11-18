@@ -14,16 +14,16 @@ Este proyecto implementa una aplicación en C# con WPF que permite gestionar un 
 
 Navega por las siguientes secciones para obtener información detallada:
 
-### [📖 Introducción](Introducción)
+### [📖 Introducción](https://github.com/Josa6661/Proyecto2-ArbolGenealogico/wiki/Introducci%C3%B3n)
 Contexto académico, objetivos del proyecto, descripción de la solución y tecnologías utilizadas.
 
-### [📐 Arquitectura y Diseño](Arquitectura-y-Diseño)
+### [📐 Diagramas del Sistema](https://github.com/Josa6661/Proyecto2-ArbolGenealogico/wiki/Diagrama-del-Sistema)
 Diagramas de arquitectura y clases con explicaciones detalladas de la estructura del sistema.
 
-### [🎓 Aprendizajes](Aprendizajes)
+### [🎓 Aprendizajes](https://github.com/Josa6661/Proyecto2-ArbolGenealogico/wiki/Aprendizajes)
 Reflexiones sobre los conocimientos técnicos adquiridos y experiencias de trabajo en equipo.
 
-### [📖 Manual de Usuario](Manual-de-Usuario)
+### [📖 Manual de Usuario](Manual-de-Usuario) (por agregar)
 Guía de las funcionalidades de la aplicación.
 
 ---
