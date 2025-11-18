@@ -1,5 +1,3 @@
-Welcome to the Proyecto2-ArbolGenealogico wiki!
-
 
 # Proyecto 2 - Árbol Genealógico y Grafo Geográfico
 
