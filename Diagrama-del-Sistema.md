@@ -22,4 +22,4 @@ La **capa de estructuras de datos** proporciona las implementaciones de bajo niv
 
 Finalmente, la **capa de helpers y utilidades** agrupa funcionalidades transversales que son utilizadas por múltiples componentes del sistema. El ValidacionHelper centraliza toda la lógica de validación de datos, garantizando la consistencia en las reglas de validación aplicadas en diferentes puntos del sistema.
 ### Diagrama
-<img width="1833" height="772" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/85719e76-1476-49be-8ff2-7ffd92807926" />
+![Diagrama de clases](https://github.com/user-attachments/assets/85719e76-1476-49be-8ff2-7ffd92807926)
