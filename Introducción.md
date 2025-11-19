@@ -55,7 +55,7 @@ El control de versiones del proyecto se gestionó mediante Git, utilizando GitHu
 
 Este proyecto fue desarrollado de manera colaborativa por un equipo de tres estudiantes de Ingeniería en Computadores:
 
-- [Camila]
+- Camila 
 - Josafat Solano Quirós
 - Ricky Wu Yan
 
