@@ -30,8 +30,8 @@ Guía de las funcionalidades de la aplicación.
 
 ## 👥 Equipo
 
-- [Nombre Estudiante 1]
-- [Nombre Estudiante 2]
+- [Camila Navarro Valverde]
+- [Josafat Solano Quirós]
 - [Ricky Wu Yan]
 
 **Tecnológico de Costa Rica - II Semestre 2025**
