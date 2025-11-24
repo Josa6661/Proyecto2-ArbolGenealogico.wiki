@@ -25,7 +25,94 @@ La arquitectura aprovecha patrones de diseño como fachada (donde el SistemaFami
 
 
 ### Diagrama de Arquitectura
-[<img src="https://github.com/user-attachments/assets/0d933cd9-712c-4e82-9fe0-deba15bb53c0" width="1000" alt="Diagrama de Arquitectura">](https://github.com/user-attachments/assets/0d933cd9-712c-4e82-9fe0-deba15bb53c0)
+```mermaid
+graph TB
+    subgraph "Capa de Presentación"
+        MainWindow[MainWindow.xaml/cs<br/>Ventana Principal]
+        ArbolView[ArbolView.cs<br/>Visualización del Árbol]
+        EditarWindow[EditarNodoWindow<br/>Edición de Nodos]
+        InstrucWindow[InstruccionesWindow<br/>Guía de Usuario]
+    end
+    
+    subgraph "Capa de Lógica de Negocio"
+        ReglasNegocio[ReglasNegocio<br/>Validaciones de Negocio]
+        CalcEstadisticas[CalculadoraEstadisticas<br/>Métricas y Análisis]
+        CalcDistancias[CalculadoraDistancias<br/>Cálculos Geográficos]
+    end
+    
+    subgraph "Capa de Servicios"
+        MapaService[MapaService<br/>Gestión de Mapas]
+    end
+    
+    subgraph "Capa de Estructuras de Datos"
+        SistemaFam[SistemaFamiliar<br/>Coordinador Principal]
+        ArbolGen[ArbolGenealogico<br/>Gestión del Árbol]
+        GrafoGeo[GrafoGeografico<br/>Gestión de Distancias]
+        NodoFam[NodoFamiliar<br/>Entidad Persona]
+        ListaEnlazada[ListaEnlazada&lt;T&gt;<br/>Colección Personalizada]
+        Cola[Cola&lt;T&gt;<br/>Estructura FIFO]
+        Pila[Pila&lt;T&gt;<br/>Estructura LIFO]
+        Array[Array&lt;T&gt;<br/>Arreglo Dinámico]
+    end
+    
+    subgraph "Capa de Utilidades"
+        ValidacionHelper[ValidacionHelper<br/>Validaciones de Entrada]
+    end
+    
+    MainWindow --> SistemaFam
+    ArbolView --> SistemaFam
+    EditarWindow --> SistemaFam
+    InstrucWindow -.-> MainWindow
+    
+    MainWindow --> ReglasNegocio
+    MainWindow --> CalcEstadisticas
+    MainWindow --> CalcDistancias
+    MainWindow --> ValidacionHelper
+    
+    ArbolView --> ArbolGen
+    
+    ReglasNegocio --> ArbolGen
+    CalcEstadisticas --> ArbolGen
+    CalcEstadisticas --> GrafoGeo
+    CalcDistancias --> GrafoGeo
+    
+    MapaService --> GrafoGeo
+    MainWindow --> MapaService
+    
+    SistemaFam --> ArbolGen
+    SistemaFam --> GrafoGeo
+    
+    ArbolGen --> NodoFam
+    ArbolGen --> ListaEnlazada
+    ArbolGen --> Cola
+    
+    GrafoGeo --> ListaEnlazada
+    GrafoGeo --> Array
+    
+    NodoFam --> ListaEnlazada
+    
+    style MainWindow fill:#2196F3,color:#fff
+    style ArbolView fill:#2196F3,color:#fff
+    style EditarWindow fill:#2196F3,color:#fff
+    style InstrucWindow fill:#2196F3,color:#fff
+    
+    style ReglasNegocio fill:#4CAF50,color:#fff
+    style CalcEstadisticas fill:#4CAF50,color:#fff
+    style CalcDistancias fill:#4CAF50,color:#fff
+    
+    style MapaService fill:#FF9800,color:#fff
+    
+    style SistemaFam fill:#9C27B0,color:#fff
+    style ArbolGen fill:#9C27B0,color:#fff
+    style GrafoGeo fill:#9C27B0,color:#fff
+    style NodoFam fill:#9C27B0,color:#fff
+    style ListaEnlazada fill:#607D8B,color:#fff
+    style Cola fill:#607D8B,color:#fff
+    style Pila fill:#607D8B,color:#fff
+    style Array fill:#607D8B,color:#fff
+    
+    style ValidacionHelper fill:#FFC107,color:#000
+```
 
 ## Diagrama de Clases
 
@@ -75,7 +162,304 @@ La clase **SistemaFamiliar** actúa como fachada, proporcionando una interfaz un
 Las clases de **servicios y vistas** (MapaService, ArbolView) encapsulan la lógica de presentación compleja, separándola de la lógica de negocio. Esta separación facilita el testing unitario y permite modificar la presentación visual sin afectar la lógica subyacente.
 
 ### Diagrama de Clase
-[<img src="https://github.com/user-attachments/assets/eb5438d5-62cb-4ddf-8262-6197ea42b6f4" width="1000" alt="Diagrama de Arquitectura">](https://github.com/user-attachments/assets/eb5438d5-62cb-4ddf-8262-6197ea42b6f4)
+```mermaid
+classDiagram
+    %% Capa de Presentación
+    class MainWindow {
+        -SistemaFamiliar sistema
+        -ArbolView arbolView
+        +MainWindow()
+        +Agregar_Click()
+        +AgregarPadresAMiembro_Click()
+        +AgregarConyuge_Click()
+        +EliminarConDescendencia_Click()
+        +MarcarComoDesconocido_Click()
+        +ActualizarEstadisticas_Click()
+        +CalcularDistancia_Click()
+        +MostrarInstrucciones_Click()
+        -ActualizarListaPadres()
+        -ActualizarListaConyuges()
+        -ActualizarListaMiembrosParaPadres()
+        -LimpiarCampos()
+    }
+    
+    class ArbolView {
+        -Canvas canvas
+        -SistemaFamiliar sistema
+        -double nodoAncho
+        -double nodoAlto
+        -double espacioVertical
+        -double espacioHorizontal
+        +ArbolView()
+        +DibujarArbol(ArbolGenealogico)
+        -DibujarNodoCompleto(NodoFamiliar, x, y)
+        -DibujarNodoYDescendientes(NodoFamiliar, x, y)
+        -DibujarPadres(NodoFamiliar, x, y)
+        -DibujarHermanosConectados(...)
+        -DibujarHermanosDeUnSoloPadre(...)
+        -DibujarNodoSimple(NodoFamiliar, x, y)
+        -DibujarLineaConexion(x1, y1, x2, y2, color)
+        -CalcularAnchoSubarbol(NodoFamiliar)
+        -NodoClickeado(NodoFamiliar)
+    }
+    
+    class EditarNodoWindow {
+        -NodoFamiliar nodo
+        -SistemaFamiliar sistema
+        +EditarNodoWindow(NodoFamiliar, SistemaFamiliar)
+        +Guardar_Click()
+        +Cancelar_Click()
+    }
+    
+    class InstruccionesWindow {
+        +InstruccionesWindow()
+        +Cerrar_Click()
+    }
+    
+    %% Capa de Lógica de Negocio
+    class ReglasNegocio {
+        +ValidarDiferenciaEdad(fechaPadre, fechaHijo)$ bool
+        +ValidarFechaNacimiento(fecha)$ bool
+        +ValidarRelacionFamiliar(padre, hijo)$ bool
+    }
+    
+    class CalculadoraEstadisticas {
+        +ObtenerTotalMiembros(ArbolGenealogico)$ int
+        +CalcularGeneraciones(ArbolGenealogico)$ int
+        +ObtenerDistanciaPromedio(GrafoGeografico)$ double
+        +ObtenerDistanciaMaxima(GrafoGeografico)$ double
+        +ObtenerDistanciaMinima(GrafoGeografico)$ double
+        +ObtenerMiembroMasLejano(cedula, GrafoGeografico)$ string
+    }
+    
+    class CalculadoraDistancias {
+        +CalcularDistancia(lat1, lon1, lat2, lon2)$ double
+        +CalcularDistanciaHaversine(lat1, lon1, lat2, lon2)$ double
+    }
+    
+    %% Capa de Servicios
+    class MapaService {
+        -int anchoMapa
+        -int altoMapa
+        +DibujarMapa(GrafoGeografico) SKBitmap
+        -DibujarMarcador(canvas, x, y, nombre)
+        -ConvertirCoordenadas(lat, lon) Point
+    }
+    
+    %% Capa de Estructuras de Datos - Coordinador
+    class SistemaFamiliar {
+        -ArbolGenealogico arbol
+        -GrafoGeografico grafo
+        +SistemaFamiliar()
+        +Arbol ArbolGenealogico
+        +Grafo GrafoGeografico
+        +AgregarMiembro(...)
+        +AgregarPadreAMiembro(nombreMiembro, padre)
+        +AgregarConyuge(...)
+        +EliminarMiembro(cedula)
+        +BuscarPorNombre(nombre) NodoFamiliar
+        +BuscarPorCedula(cedula) NodoFamiliar
+    }
+    
+    class ArbolGenealogico {
+        -NodoFamiliar raiz
+        +ArbolGenealogico()
+        +Raiz NodoFamiliar
+        +TieneRaiz() bool
+        +AgregarRaiz(NodoFamiliar)
+        +AgregarHijo(nombrePadre, hijo) bool
+        +AgregarPadreAMiembro(nombreMiembro, padre) bool
+        +AgregarPadresAMiembro(nombreMiembro, padre, madre) bool
+        +AgregarConyuge(nombreMiembro, conyuge) bool
+        +AgregarHermano(nombreHermano, nuevoHermano) bool
+        +EliminarMiembro(cedula) bool
+        +EliminarConDescendencia(cedula) bool
+        +MarcarComoDesconocido(cedula)
+        +BuscarPorNombre(nombre) NodoFamiliar
+        +BuscarPorCedula(cedula) NodoFamiliar
+        +ObtenerTodos() ListaEnlazada~NodoFamiliar~
+        +ObtenerNodosRaiz() ListaEnlazada~NodoFamiliar~
+        +ActualizarRaiz()
+        -EstablecerConyugesYSincronizarHijos(padre1, padre2)
+        -RecolectarDescendientes(nodo) ListaEnlazada~NodoFamiliar~
+        -BuscarNodoRecursivo(nodo, criterio) NodoFamiliar
+        -ObtenerTodosNodosRecursivo(nodo, lista)
+        -EncontrarRaicesReales(nodo, raices, visitados)
+    }
+    
+    class GrafoGeografico {
+        -ListaEnlazada~NodoGeo~ nodos
+        -Array~Array~double~~ distancias
+        +GrafoGeografico()
+        +AgregarNodo(cedula, nombre, lat, lon)
+        +EliminarNodo(cedula) bool
+        +ActualizarNodo(cedula, lat, lon)
+        +BuscarNodo(cedula) NodoGeo
+        +ObtenerTodosNodos() ListaEnlazada~NodoGeo~
+        +ObtenerDistancia(cedula1, cedula2) double
+        +RecalcularTodasDistancias()
+        +ObtenerDistanciaMaxima() double
+        +ObtenerDistanciaMinima() double
+        +ObtenerDistanciaPromedio() double
+        -CalcularIndice(cedula) int
+    }
+    
+    class NodoFamiliar {
+        -string nombre
+        -string cedula
+        -DateTime fechaNacimiento
+        -int edad
+        -string telefono
+        -string pais
+        -string ciudad
+        -string direccion
+        -double latitud
+        -double longitud
+        -string fotoRuta
+        -ListaEnlazada~NodoFamiliar~ padres
+        -ListaEnlazada~NodoFamiliar~ hijos
+        -NodoFamiliar conyuge
+        +NodoFamiliar(nombre, cedula, ...)
+        +Nombre string
+        +Cedula string
+        +FechaNacimiento DateTime
+        +Edad int
+        +Telefono string
+        +Pais string
+        +Ciudad string
+        +Direccion string
+        +Latitud double
+        +Longitud double
+        +FotoRuta string
+        +Padres ListaEnlazada~NodoFamiliar~
+        +Hijos ListaEnlazada~NodoFamiliar~
+        +Conyuge NodoFamiliar
+        +AgregarHijo(hijo)
+        +AgregarPadre(padre) bool
+        +EstablecerConyuge(conyuge)
+        +ToString() string
+    }
+    
+    class NodoGeo {
+        +string Cedula
+        +string Nombre
+        +double Latitud
+        +double Longitud
+        +NodoGeo(cedula, nombre, lat, lon)
+    }
+    
+    %% Estructuras de Datos Genéricas
+    class ListaEnlazada~T~ {
+        -Nodo~T~ primero
+        -Nodo~T~ ultimo
+        -int tamaño
+        +ListaEnlazada()
+        +AgregarInicio(valor)
+        +AgregarFinal(valor)
+        +Eliminar(valor) bool
+        +EliminarEn(indice) bool
+        +Obtener(indice) T
+        +Contiene(valor) bool
+        +Largo() int
+        +EstaVacia() bool
+        +Limpiar()
+        +ObtenerEnumerador() IEnumerator~T~
+    }
+    
+    class Nodo~T~ {
+        +T Valor
+        +Nodo~T~ Siguiente
+        +Nodo~T~ Anterior
+        +Nodo(valor)
+    }
+    
+    class Cola~T~ {
+        -ListaEnlazada~T~ elementos
+        +Cola()
+        +Encolar(elemento)
+        +Desencolar() T
+        +EstaVacia() bool
+        +Tamaño() int
+    }
+    
+    class Pila~T~ {
+        -ListaEnlazada~T~ elementos
+        +Pila()
+        +Apilar(elemento)
+        +Desapilar() T
+        +EstaVacia() bool
+        +Tamaño() int
+    }
+    
+    class Array~T~ {
+        -T[] elementos
+        -int capacidad
+        -int tamaño
+        +Array(capacidadInicial)
+        +Agregar(elemento)
+        +Obtener(indice) T
+        +Establecer(indice, elemento)
+        +Largo() int
+        +Capacidad() int
+        -Redimensionar()
+    }
+    
+    %% Capa de Utilidades
+    class ValidacionHelper {
+        +ValidarCamposRequeridos(...)$ bool
+        +ValidarCedula(cedula)$ bool
+        +ValidarFecha(fecha, out DateTime)$ bool
+        +ValidarCoordenadas(lat, lon)$ bool
+    }
+    
+    %% Relaciones - Presentación
+    MainWindow --> SistemaFamiliar : usa
+    MainWindow --> ArbolView : contiene
+    MainWindow --> EditarNodoWindow : abre
+    MainWindow --> InstruccionesWindow : abre
+    MainWindow --> ReglasNegocio : valida con
+    MainWindow --> CalculadoraEstadisticas : usa
+    MainWindow --> CalculadoraDistancias : usa
+    MainWindow --> ValidacionHelper : valida con
+    MainWindow --> MapaService : usa
+    
+    ArbolView --> ArbolGenealogico : dibuja
+    ArbolView --> NodoFamiliar : lee
+    
+    EditarNodoWindow --> SistemaFamiliar : actualiza
+    EditarNodoWindow --> NodoFamiliar : edita
+    
+    %% Relaciones - Lógica de Negocio
+    ReglasNegocio --> ArbolGenealogico : valida
+    CalculadoraEstadisticas --> ArbolGenealogico : analiza
+    CalculadoraEstadisticas --> GrafoGeografico : analiza
+    CalculadoraDistancias --> GrafoGeografico : calcula
+    
+    %% Relaciones - Servicios
+    MapaService --> GrafoGeografico : lee datos
+    MapaService --> NodoGeo : visualiza
+    
+    %% Relaciones - Estructuras
+    SistemaFamiliar --> ArbolGenealogico : coordina
+    SistemaFamiliar --> GrafoGeografico : coordina
+    
+    ArbolGenealogico --> NodoFamiliar : gestiona
+    ArbolGenealogico --> ListaEnlazada : usa
+    ArbolGenealogico --> Cola : usa para BFS
+    
+    GrafoGeografico --> NodoGeo : gestiona
+    GrafoGeografico --> ListaEnlazada : almacena nodos
+    GrafoGeografico --> Array : matriz distancias
+    GrafoGeografico --> CalculadoraDistancias : usa
+    
+    NodoFamiliar --> ListaEnlazada : padres/hijos
+    NodoFamiliar --> NodoFamiliar : cónyuge
+    
+    ListaEnlazada --> Nodo : contiene
+    Cola --> ListaEnlazada : usa internamente
+    Pila --> ListaEnlazada : usa internamente
+```
+
 
 ## Interpretación y Análisis de los Diagramas
 
