@@ -23,7 +23,7 @@ Diagramas de arquitectura y clases con explicaciones detalladas de la estructura
 ### [🎓 Aprendizajes](https://github.com/Josa6661/Proyecto2-ArbolGenealogico/wiki/Aprendizajes)
 Reflexiones sobre los conocimientos técnicos adquiridos y experiencias de trabajo en equipo.
 
-### [📖 Manual de Usuario](Manual-de-Usuario) (por agregar)
+### [📖 Manual de Usuario](Manual-de-Usuario)
 Guía de las funcionalidades de la aplicación.
 
 ---
